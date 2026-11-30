@@ -10,7 +10,10 @@ obj_base: { X: [ 0., 1., .8] }
 obj(obj_base): { joint: free, limits: [-3.2,-3.2,-3.2,-1.1,-1.1,-1.1,-1.1,3.2,3.2,3.2,1.1,1.1,1.1,1.1], Q: [.1, .2, .1], shape: ssBox, size: [.17, .17, .17, .005], color: [1., .5, .0], mass: .2, sampleUniform: 1., contact: 1 }
 # obj_axes(obj): { shape: marker, size: [.2], simulation: false }
 
-Include: <$RAI_PATH/scenarios/panda_fixGripper.g>
+Include: <$RAI_PATH/panda/panda.yml>
+
+# fix gripper
+Edit panda_finger_joint1: { joint_active: False }
 
 Edit panda_base (table): {
   Q: "t(0 -.345 .05) d(90 0 0 1)",
@@ -59,3 +62,6 @@ cam_safety_region(camera_2): {
   color: [1., 1., 1., .2],
   contact: 1
 }
+
+# camera collision object
+camera_0_coll(camera_0): { Q: [.03, .0, -.02, 1, 0, 1, 0], shape: capsule, size: [.1, .02], contact: 1 }
